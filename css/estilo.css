@@ -1,51 +1,91 @@
 @charset "UTF-8";
 @import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
 @font-face {
     font-family: 'FontLogo';
     src: url("../fonts/bubblegum-sans-regular.otf");
 }
-body {
-        font-family: Arial, sans-serif;
-		background-color: #dddddd;
-		color:rgba(0, 0, 0, 1);
+
+/* Base
+*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
-div#interface{
-    width: 900px;   
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #dddddd;
+    color: rgba(0, 0, 0, 1);
+    margin: 0;
+    min-height: 100vh;
+}
+
+img,
+video,
+audio,
+iframe {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+div#interface {
+    width: 100%;
+    max-width: 920px;
     background-color: #ffffff;
-    margin: -20px auto 10px auto;
+    margin: 0 auto 10px auto;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, .5);
     padding: 10px;
 }
-p{
-		text-align: justify;
-		text-indent: 50px;
+
+p {
+    text-align: justify;
+    text-indent: 50px;
 }
-a{
+
+a {
     color: #606060;
     text-decoration: none;
 }
-a:hover{
+
+a:hover {
     text-decoration: underline;
 }
-header#cabecalho img#icone{
-    position: absolute;
-    left:  780px;
-    top: 70px;
+
+/*   Cabeçalho
+*/
+header#cabecalho {
+    position: relative;
+    border-bottom: 1px #606060 solid;
+    height: 150px;
+    background: url("../imagens/glass-logo-peq.jpg") no-repeat 0px 80px;
 }
-header#cabecalho{
-     border-bottom: 1px #606060 solid;
-     height: 150px;
-     background: url("../imagens/glass-logo-peq.jpg") no-repeat 0px 80px;
+
+header#cabecalho hgroup {
+    margin: 0;
+    padding-right: 210px;
 }
-header#cabecalho h1{
+
+header#cabecalho h1 {
     font-family: 'FontLogo', sans-serif;
     font-size: 30px;
     color: #606060;
     text-shadow: 1px 1px 1px rgba(0, 0, 0, .6);
     padding: 0px;
+    margin-top: 0px;
     margin-bottom: 0px;
 }
-header#cabecalho h2{
+
+header#cabecalho h2 {
     font-family: "Titillium Web", sans-serif;
     font-weight: 600;
     font-style: normal;
@@ -53,22 +93,40 @@ header#cabecalho h2{
     font-size: 15pt;
     padding: 0px;
     margin-top: 0px;
+    margin-bottom: 0px;
 }
-/* Formatação de imagens com legendas */
-figure.foto-legenda{
+
+header#cabecalho img#icone {
+    position: absolute;
+    right: 0;
+    top: 60px;
+    max-width: 200px;
+    height: auto;
+    z-index: 2;
+}
+
+/*   Imagens com legenda
+*/
+figure.foto-legenda {
     position: relative;
     width: 85%;
+    max-width: 100%;
+    margin: 15px auto;
     border: 8px solid rgb(255, 255, 255);
-    box-shadow:  1px 1px 4px black;
+    box-shadow: 1px 1px 4px black;
 }
-figure.foto-legenda img{
+
+figure.foto-legenda img {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
 }
-figure.foto-legenda figcaption{
+
+figure.foto-legenda figcaption {
     opacity: 0;
     position: absolute;
     top: 0px;
+    left: 0px;
     background-color: rgba(0, 0, 0, .4);
     color: white;
     width: 100%;
@@ -77,136 +135,372 @@ figure.foto-legenda figcaption{
     box-sizing: border-box;
     transition: opacity 1s;
 }
-figure.foto-legenda:hover figcaption{
+
+figure.foto-legenda:hover figcaption {
     opacity: 1;
 }
 
-/* Formatação do menu */
-nav#menu{
+/* Em telas pequenas ou sem mouse, a legenda fica sempre visível. */
+@media (max-width: 600px), (hover: none) {
+    figure.foto-legenda figcaption {
+        opacity: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        background: linear-gradient(to top, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0) 60%);
+    }
+
+    figure.foto-legenda figcaption h3 {
+        margin: 0;
+    }
+
+    figure.foto-legenda figcaption p {
+        margin: 0;
+        text-indent: 0;
+    }
+}
+
+/*   Menu
+*/
+nav#menu {
     display: block;
 }
-nav#menu ul{
+
+nav#menu ul {
     list-style: none;
     text-transform: uppercase;
     position: absolute;
-    top: -20px;
-    left: 300px;
+    top: 0;
+    right: 0;
+    left: auto;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: calc(100% - 210px);
 }
-nav#menu li{
+
+nav#menu li {
     display: inline-block;
     background-color: #dddddd;
     padding: 10px;
     margin: 2px;
     transition: background-color 1s;
 }
-nav#menu li:hover{
+
+nav#menu li:hover,
+nav#menu li:focus-within {
     background-color: #606060;
 }
-nav#menu h1{
+
+nav#menu h1 {
     display: none;
 }
-nav#menu a{
+
+nav#menu a {
     color: rgb(0, 0, 0);
     text-decoration: none;
 }
-nav#menu a:hover{
+
+nav#menu a:hover,
+nav#menu li:focus-within a {
     color: #ffffff;
 }
-section#corpo{
+
+/*   Conteúdo principal
+*/
+section#corpo {
     display: block;
-    width: 500px;
+    width: 60%;
     float: left;
     border-right: 1px #606060 solid;
     padding-right: 15px;
-
 }
-article#noticia-principal h2{
+
+article#noticia-principal h2 {
     font-size: 13pt;
     color: #606060;
     background-color: #dddddd;
     padding: 5px 0px 5px 10px;
     margin: 10px 0px 10px 0px;
 }
-header#cabecalho-artigo h1{
+
+header#cabecalho-artigo h1 {
     font-family: 'FontLogo', sans-serif;
     font-size: 20px;
     color: #606060;
     margin-bottom: 0px;
     margin-top: 0px;
 }
+
 .direita {
     text-align: right;
 }
-header#cabecalho-artigo h2{
+
+header#cabecalho-artigo h2 {
     font-size: 13pt;
     color: #cecece;
     background-color: #ffffff;
     margin: 0px;
 }
-header#cabecalho-artigo h3{
+
+header#cabecalho-artigo h3 {
     font-size: 12px;
     color: #606060;
 }
-table#tabelaspec{
+
+/*   Tabela
+*/
+table#tabelaspec {
     border: 1px solid #606060;
     border-spacing: 0px;
     margin-left: auto;
     margin-right: auto;
-
+    max-width: 100%;
 }
-table#tabelaspec td{
+
+table#tabelaspec td {
     border: 1px solid #606060;
     padding: 10px;
     text-align: center;
     vertical-align: middle;
+    overflow-wrap: break-word;
 }
-table#tabelaspec td.ce{
+
+table#tabelaspec td.ce {
     color: #ffffff;
     background-color: #606060;
     vertical-align: top;
     font-weight: bold;
 }
-table#tabelaspec td.cd{
-    background-color: #cecece
+
+table#tabelaspec td.cd {
+    background-color: #cecece;
 }
-table#tabelaspec caption{
+
+table#tabelaspec caption {
     color: #888888;
     font-size: 13pt;
     font-weight: bold;
 }
-table#tabelaspec caption span{
+
+table#tabelaspec caption span {
     display: block;
     float: right;
     color: #000000;
     font-size: 8pt;
     margin-top: 10px;
-    
 }
-aside#lateral{
+
+/*   Barra lateral
+*/
+aside#lateral {
     display: block;
-    width: 350px;
+    width: 38%;
     float: right;
     background-color: #dddddd;
     padding: 10px;
     margin-top: 10px;
     box-shadow: 2px 2px 2px rgba(0, 0, 0, .5);
 }
-aside#lateral h1{
+
+aside#lateral h1 {
     font-family: 'FontLogo', sans-serif;
     font-size: 20pt;
     color: #606060;
     margin-top: 0px;
 }
-aside#lateral h2{
+
+aside#lateral h2 {
     background-color: #606060;
     font-size: 13pt;
     color: #ffffff;
     padding: 5px;
 }
-footer#rodape{
+
+/*   Rodapé
+*/
+footer#rodape {
     clear: both;
     border-top: 1px solid #606060;
 }
-footer#rodape p{
+
+footer#rodape p {
     text-align: center;
+}
+
+/*   Cabeçalho em telas menores
+ */
+@media (max-width: 920px) {
+    header#cabecalho {
+        height: auto;
+        min-height: 0;
+        padding: 10px 0 15px;
+        background: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    header#cabecalho hgroup {
+        flex: 1 1 200px;
+        padding-right: 0;
+    }
+
+    header#cabecalho img#icone {
+        position: static;
+        order: 2;
+        flex: 0 0 auto;
+        max-width: 130px;
+        margin-left: auto;
+    }
+
+    nav#menu {
+        flex: 1 1 100%;
+        order: 3;
+    }
+
+    nav#menu ul {
+        position: static;
+        max-width: none;
+        justify-content: center;
+        margin-top: 5px;
+    }
+}
+
+/* Conteúdo em uma coluna
+*/
+@media (max-width: 800px) {
+    section#corpo {
+        float: none;
+        width: 100%;
+        border-right: none;
+        padding-right: 0;
+    }
+
+    aside#lateral {
+        float: none;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    figure.foto-legenda {
+        width: 100%;
+        max-width: 600px;
+    }
+
+    section#corpo video,
+    aside video {
+        display: block;
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+        margin: 15px auto;
+    }
+}
+
+/* Celulares
+   */
+@media (max-width: 600px) {
+    p {
+        text-indent: 25px;
+    }
+
+    header#cabecalho h1 {
+        font-size: 26px;
+    }
+
+    header#cabecalho h2 {
+        font-size: 13pt;
+    }
+
+    header#cabecalho img#icone {
+        max-width: 100px;
+    }
+
+    nav#menu li {
+        padding: 8px 9px;
+        font-size: 12px;
+    }
+
+    header#cabecalho-artigo h1 {
+        font-size: 18px;
+    }
+
+    article#noticia-principal h2 {
+        font-size: 12pt;
+    }
+
+    article video,
+    aside video {
+        width: 100%;
+        height: auto;
+    }
+
+    table#tabelaspec {
+        width: 100%;
+    }
+
+    table#tabelaspec td {
+        padding: 7px;
+        font-size: 14px;
+    }
+
+    table#tabelaspec caption {
+        font-size: 12pt;
+    }
+
+    table#tabelaspec caption span {
+        float: none;
+        display: block;
+        margin-top: 2px;
+    }
+
+    aside#lateral h1 {
+        font-size: 18pt;
+    }
+}
+
+/* Celulares pequenos
+   */
+@media (max-width: 480px) {
+    div#interface {
+        padding: 8px;
+    }
+
+    header#cabecalho {
+        gap: 6px;
+    }
+
+    header#cabecalho h1 {
+        font-size: 22px;
+    }
+
+    header#cabecalho h2 {
+        font-size: 11pt;
+    }
+
+    header#cabecalho img#icone {
+        max-width: 80px;
+    }
+
+    nav#menu li {
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    p {
+        text-indent: 20px;
+    }
+
+    figure.foto-legenda {
+        border-width: 5px;
+    }
+
+    table#tabelaspec td {
+        padding: 5px;
+        font-size: 13px;
+    }
 }

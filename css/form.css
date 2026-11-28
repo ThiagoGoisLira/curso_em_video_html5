@@ -1,40 +1,114 @@
 @charset "UTF-8";
 
 form {
-    width: 500px;
+    width: 100%;
+    max-width: 500px;
     margin: auto;
 }
-input, taxtarea{
+
+input,
+textarea,
+select {
     font-family: sans-serif;
     font-weight: normal;
     font-size: 13pt;
-    background-color:rgba(255,255,255,.8);
+    background-color: rgba(255, 255, 255, .8);
+    max-width: 100%;
 }
-input:hover, textarea:hover{
-    background-color:#dddddd;
+
+input:hover,
+textarea:hover,
+select:hover {
+    background-color: #dddddd;
 }
-legend{
-    color:#888888;
+
+legend {
+    color: #888888;
     font-weight: bold;
     font-size: 13pt;
     font-family: sans-serif;
 }
-fieldset{
-    border-color:#cecece;
-    margin:20px;
+
+fieldset {
+    border-color: #cecece;
+    margin: 20px;
+    min-width: 0;
 }
-fieldset#sexo{
+
+fieldset#sexo {
     width: 150px;
+    max-width: 100%;
 }
-fieldset#usuario{
+
+fieldset#usuario {
     background: url(../imagens/icone-contato.png) no-repeat 95% 95%;
 }
-fieldset#endereco{
+
+fieldset#endereco {
     background: url(../imagens/icone-endereco.png) no-repeat 95% 95%;
 }
-fieldset#mensagem{
+
+fieldset#mensagem {
     background: url(../imagens/icone-mensagem.png) no-repeat 95% 95%;
 }
-fieldset#pedido{
+
+fieldset#pedido {
     background: url(../imagens/icone-pagamento.png) no-repeat 95% 95%;
+}
+
+input[type="image"] {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 600px) {
+    form p {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 6px;
+        text-align: left;
+        text-indent: 0;
+    }
+
+    form p label {
+        flex: 1 1 100%;
+    }
+
+    form input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="color"]):not([type="image"]),
+    form select,
+    form textarea {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    form input[type="range"] {
+        width: 100%;
+    }
+
+    form textarea {
+        max-width: 100%;
+    }
+
+    fieldset {
+        margin: 12px 0;
+        padding: 10px;
+    }
+
+    /* Em telas pequenas, os ícones decorativos atrapalham a leitura dos campos. */
+    fieldset#usuario,
+    fieldset#endereco,
+    fieldset#mensagem,
+    fieldset#pedido {
+        background-image: none;
+    }
+
+    fieldset#sexo {
+        width: 100%;
+    }
+
+    input[type="image"] {
+        display: block;
+        margin: 10px auto;
+    }
 }
